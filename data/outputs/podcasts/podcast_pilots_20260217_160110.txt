@@ -1,0 +1,12 @@
+Arjun: Hi Maya, I was just reviewing our pilot roster and noticed we have a few available for new assignments, like Arjun and Rohit who are both available from February 5th.
+Maya: That's great, we have a few projects lined up, like PRJ001 in Bangalore which requires mapping skills and a DGCA certification, which Arjun has.
+Arjun: Exactly, and since Arjun is already based in Bangalore, it would be a good fit, plus he's available from February 5th, which is just in time for the project's start date on February 6th.
+Maya: What about the drone assignment for that project, do we have any available in Bangalore with the required capabilities?
+Arjun: Yes, we have D001, a DJI M300 with LiDAR and RGB capabilities, which would be suitable for the mapping requirements of PRJ001.
+Maya: That sounds perfect, and what about our other available pilot, Rohit, where could we assign him?
+Arjun: Well, Rohit has inspection and mapping skills, so he could be a good fit for PRJ002 in Mumbai, which requires inspection skills and a DGCA certification.
+Maya: But doesn't PRJ002 also require Night Ops certification, which Rohit doesn't have?
+Arjun: You're right, I apologize for missing that, in that case, we might need to look at other options for PRJ002, perhaps Sneha, but she's currently on leave until February 15th.
+Maya: Yes, let's keep an eye on Sneha's availability, and in the meantime, let's focus on assigning Arjun to PRJ001 and see if we can find another pilot for PRJ002.
+Arjun: Sounds like a plan, and I'll also review the drone maintenance schedules to ensure we have enough available drones for all our projects.
+Maya: Great, let me know if you need any help with that, and we can discuss further assignments and drone allocations.

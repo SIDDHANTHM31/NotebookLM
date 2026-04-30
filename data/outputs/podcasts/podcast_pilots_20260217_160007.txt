@@ -1,0 +1,12 @@
+Arjun: Let's discuss our pilot availability, we have Arjun and Rohit available from February 5th, and Sneha will be back from leave on February 15th.
+Maya: That's great, but we need to consider the project requirements, like PRJ001 which requires a pilot with mapping skills and a DGCA certification in Bangalore.
+Arjun: Exactly, and since Arjun is available from February 5th and has the required skills, he can be assigned to PRJ001 which starts on February 6th.
+Maya: What about PRJ002, it requires a pilot with inspection skills and DGCA, Night Ops certifications in Mumbai, but Neha is already assigned to Project-A.
+Arjun: Rohit has inspection and mapping skills, and is available, but we need to check if he has the Night Ops certification, which is required for PRJ002.
+Maya: According to the data, only Arjun and Sneha have Night Ops certifications, so we might need to reassign or reschedule PRJ002.
+Arjun: We should also consider the drone availability, D001 has LiDAR and RGB capabilities and is available in Bangalore, which can be used for PRJ001.
+Maya: And for PRJ002, we have D003 with thermal capabilities, but we need a drone with RGB capabilities, so we might need to use D002 once it's out of maintenance.
+Arjun: Let's prioritize the projects based on their priority and start date, and then assign the pilots and drones accordingly.
+Maya: I agree, and we should also keep an eye on the maintenance due dates for the drones to avoid any last-minute issues.
+Arjun: Exactly, like D002 is due for maintenance on February 1st, and D001 is due on March 1st, so we have some time to plan.
+Maya: Okay, let's summarize the pilot and drone assignments, and then review the project schedule to ensure we're meeting all the requirements.

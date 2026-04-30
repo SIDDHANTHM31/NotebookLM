@@ -1,0 +1,28 @@
+# Core Dependencies
+python-dotenv==1.0.0
+google-generativeai>=0.8.0
+
+# Document Processing
+pdfplumber==0.10.3
+python-docx==1.1.0
+python-pptx==0.6.23
+openpyxl==3.1.2
+pandas==2.1.4
+
+# Vector Database
+chromadb==0.4.22
+
+# Web UI
+streamlit==1.31.0
+
+# Audio Generation (for podcasts)
+gTTS==2.5.0
+pydub==0.25.1
+
+# Visualization (for mind maps)
+pyvis==0.3.2
+networkx==3.2.1
+
+# Utilities
+tqdm==4.66.1
+numpy==1.26.3

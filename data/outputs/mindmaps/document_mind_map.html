@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atomic Habits - Mind Map</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: auto;
+            padding: 40px;
+        }
+        
+        .map-title {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #e2e8f0;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            opacity: 0.7;
+            z-index: 100;
+        }
+        
+        .mind-map-container {
+            display: flex;
+            align-items: center;
+            min-width: max-content;
+            padding: 60px 20px 20px 20px;
+            transform-origin: top left;
+            transition: transform 0.2s ease;
+        }
+        
+        /* Central Node */
+        .central-node {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px 40px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+            min-width: 180px;
+            max-width: 280px;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.5);
+            position: relative;
+            z-index: 10;
+            flex-shrink: 0;
+        }
+        
+        /* Connector from central to branches */
+        .central-connector {
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #4a5568);
+            flex-shrink: 0;
+        }
+        
+        /* Level 1: Branches container (vertical stack) */
+        .branches-container {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding-left: 2px;
+        }
+        
+        /* Vertical line connecting branches */
+        .branches-container::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 20px;
+            bottom: 20px;
+            width: 2px;
+            background: linear-gradient(180deg, #4a5568, #667eea, #4a5568);
+        }
+        
+        /* Each branch row - horizontal flow */
+        .branch-row {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+        }
+        
+        /* Horizontal connector to branch */
+        .branch-connector {
+            width: 30px;
+            height: 2px;
+            background: #4a5568;
+            flex-shrink: 0;
+        }
+        
+        /* Level 1: Branch node */
+        .branch-node {
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+            color: #e2e8f0;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            min-width: 160px;
+            max-width: 220px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            flex-shrink: 0;
+        }
+        
+        .branch-node:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .branch-node .expand-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a78bfa;
+            font-size: 14px;
+            transition: transform 0.3s ease;
+        }
+        
+        .branch-node.collapsed .expand-icon {
+            transform: translateY(-50%) rotate(-90deg);
+        }
+        
+        /* Connector from branch to children */
+        .branch-to-children {
+            width: 30px;
+            height: 2px;
+            background: #60a5fa;
+            flex-shrink: 0;
+        }
+        
+        /* Level 2: Children container - vertical stack to the RIGHT of branch */
+        .children-container {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding-left: 2px;
+        }
+        
+        .children-container.hidden {
+            display: none;
+        }
+        
+        /* Vertical line for children */
+        .children-container::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 18px;
+            bottom: 18px;
+            width: 2px;
+            background: linear-gradient(180deg, #60a5fa, #3b82f6, #60a5fa);
+        }
+        
+        /* Each child row - horizontal flow */
+        .child-row {
+            display: flex;
+            align-items: center;
+            padding: 6px 0;
+        }
+        
+        /* Connector to child node */
+        .child-connector {
+            width: 25px;
+            height: 2px;
+            background: #60a5fa;
+            flex-shrink: 0;
+        }
+        
+        /* Level 2: Child node */
+        .child-node {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+            color: #93c5fd;
+            padding: 12px 22px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            min-width: 150px;
+            max-width: 220px;
+            border-left: 3px solid #60a5fa;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            flex-shrink: 0;
+        }
+        
+        .child-node:hover {
+            transform: translateX(3px);
+            background: linear-gradient(135deg, #2d5a87 0%, #3b82f6 100%);
+        }
+        
+        .child-node .expand-icon {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #93c5fd;
+            font-size: 12px;
+            transition: transform 0.3s ease;
+        }
+        
+        .child-node.collapsed .expand-icon {
+            transform: translateY(-50%) rotate(-90deg);
+        }
+        
+        /* Connector from child to grandchildren */
+        .child-to-grandchildren {
+            width: 25px;
+            height: 2px;
+            background: #2dd4bf;
+            flex-shrink: 0;
+        }
+        
+        /* Level 3: Grandchildren container - vertical stack to the RIGHT of child */
+        .grandchildren-container {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding-left: 2px;
+        }
+        
+        .grandchildren-container.hidden {
+            display: none;
+        }
+        
+        /* Vertical line for grandchildren */
+        .grandchildren-container::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 14px;
+            bottom: 14px;
+            width: 2px;
+            background: linear-gradient(180deg, #2dd4bf, #14b8a6, #2dd4bf);
+        }
+        
+        /* Each grandchild row */
+        .grandchild-row {
+            display: flex;
+            align-items: center;
+            padding: 4px 0;
+        }
+        
+        /* Connector to grandchild node */
+        .grandchild-connector {
+            width: 20px;
+            height: 2px;
+            background: #2dd4bf;
+            flex-shrink: 0;
+        }
+        
+        /* Level 3: Grandchild (leaf) node */
+        .grandchild-node {
+            background: linear-gradient(135deg, #134e4a 0%, #0f766e 100%);
+            color: #5eead4;
+            padding: 10px 18px;
+            border-radius: 5px;
+            font-size: 12px;
+            min-width: 180px;
+            max-width: 300px;
+            border-left: 3px solid #2dd4bf;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        .grandchild-node:hover {
+            transform: translateX(3px);
+            background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+        }
+        
+        /* Controls */
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            z-index: 100;
+        }
+        
+        .control-btn {
+            background: rgba(102, 126, 234, 0.3);
+            border: 1px solid rgba(102, 126, 234, 0.5);
+            color: #e2e8f0;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .control-btn:hover {
+            background: rgba(102, 126, 234, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .zoom-label {
+            color: #e2e8f0;
+            font-size: 12px;
+            min-width: 52px;
+            text-align: center;
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(102, 126, 234, 0.4);
+            border-radius: 8px;
+            padding: 9px 8px;
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body>
+    <div class="map-title">Mind Map</div>
+    
+    <div class="mind-map-container">
+        <div class="central-node">Atomic Habits</div>
+        <div class="central-connector"></div>
+        
+        <div class="branches-container">
+            
+                <div class="branch-row">
+                    <div class="branch-connector"></div>
+                    <div class="branch-node">Habit Formation<span class="expand-icon">›</span></div>
+                    <div class="branch-to-children"></div><div class="children-container">
+                        <div class="child-row">
+                            <div class="child-connector"></div>
+                            <div class="child-node">Motivation<span class="expand-icon">›</span></div>
+                            <div class="child-to-grandchildren"></div><div class="grandchildren-container">
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">Immediate reinforcement maintains motivation</div>
+                                </div>
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">Simple bits of reinforcement can offer pleasure</div>
+                                </div>
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">Change is easy when it is enjoyable</div>
+                                </div></div>
+                        </div>
+                        <div class="child-row">
+                            <div class="child-connector"></div>
+                            <div class="child-node">Desire and Craving<span class="expand-icon">›</span></div>
+                            <div class="child-to-grandchildren"></div><div class="grandchildren-container">
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">100 percent of nucleus accumbens is activated during wanting</div>
+                                </div>
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">Only 10 percent of structure is activated during liking</div>
+                                </div></div>
+                        </div></div>
+                </div>
+                <div class="branch-row">
+                    <div class="branch-connector"></div>
+                    <div class="branch-node">Goal Setting<span class="expand-icon">›</span></div>
+                    <div class="branch-to-children"></div><div class="children-container">
+                        <div class="child-row">
+                            <div class="child-connector"></div>
+                            <div class="child-node">Systems-first Mentality<span class="expand-icon">›</span></div>
+                            <div class="child-to-grandchildren"></div><div class="grandchildren-container">
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">Focus on process rather than product</div>
+                                </div>
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">System can be successful in many forms</div>
+                                </div></div>
+                        </div>
+                        <div class="child-row">
+                            <div class="child-connector"></div>
+                            <div class="child-node">Goal-oriented Mindset<span class="expand-icon">›</span></div>
+                            <div class="child-to-grandchildren"></div><div class="grandchildren-container">
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">Can create a yo-yo effect</div>
+                                </div>
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">Lack of motivation after achieving goal</div>
+                                </div></div>
+                        </div></div>
+                </div>
+                <div class="branch-row">
+                    <div class="branch-connector"></div>
+                    <div class="branch-node">Brain and Behavior<span class="expand-icon">›</span></div>
+                    <div class="branch-to-children"></div><div class="children-container">
+                        <div class="child-row">
+                            <div class="child-connector"></div>
+                            <div class="child-node">Neurological Processes<span class="expand-icon">›</span></div>
+                            <div class="child-to-grandchildren"></div><div class="grandchildren-container">
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">Nucleus accumbens role in craving and desire</div>
+                                </div>
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">Hedonic hotspots in the brain</div>
+                                </div></div>
+                        </div>
+                        <div class="child-row">
+                            <div class="child-connector"></div>
+                            <div class="child-node">Pleasure and Reward<span class="expand-icon">›</span></div>
+                            <div class="child-to-grandchildren"></div><div class="grandchildren-container">
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">Too much pleasure can be fatal</div>
+                                </div>
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">Rats lost all will to live due to overstimulation</div>
+                                </div></div>
+                        </div></div>
+                </div>
+                <div class="branch-row">
+                    <div class="branch-connector"></div>
+                    <div class="branch-node">Quotes and References<span class="expand-icon">›</span></div>
+                    <div class="branch-to-children"></div><div class="children-container">
+                        <div class="child-row">
+                            <div class="child-connector"></div>
+                            <div class="child-node">Inspirational Quotes<span class="expand-icon">›</span></div>
+                            <div class="child-to-grandchildren"></div><div class="grandchildren-container">
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">Being poor is not having too little, it is wanting more by Lucius Annaeus Seneca</div>
+                                </div>
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">Satisfaction equals perception minus expectation by David Meister</div>
+                                </div></div>
+                        </div>
+                        <div class="child-row">
+                            <div class="child-connector"></div>
+                            <div class="child-node">Book References<span class="expand-icon">›</span></div>
+                            <div class="child-to-grandchildren"></div><div class="grandchildren-container">
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">Art and Fear by David Bayles and Ted Orland</div>
+                                </div>
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">How We Decide by Jonah Lehrer</div>
+                                </div></div>
+                        </div></div>
+                </div>
+                <div class="branch-row">
+                    <div class="branch-connector"></div>
+                    <div class="branch-node">Author and Book<span class="expand-icon">›</span></div>
+                    <div class="branch-to-children"></div><div class="children-container">
+                        <div class="child-row">
+                            <div class="child-connector"></div>
+                            <div class="child-node">Acknowledgments<span class="expand-icon">›</span></div>
+                            <div class="child-to-grandchildren"></div><div class="grandchildren-container">
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">Thanks to agent Lisa DiMona</div>
+                                </div>
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">Thanks to friends and family members</div>
+                                </div></div>
+                        </div>
+                        <div class="child-row">
+                            <div class="child-connector"></div>
+                            <div class="child-node">Book Details<span class="expand-icon">›</span></div>
+                            <div class="child-to-grandchildren"></div><div class="grandchildren-container">
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">Book published in May 2018</div>
+                                </div>
+                                <div class="grandchild-row">
+                                    <div class="grandchild-connector"></div>
+                                    <div class="grandchild-node">Author is James Clear</div>
+                                </div></div>
+                        </div></div>
+                </div>
+        </div>
+    </div>
+    
+    <div class="controls">
+        <button class="control-btn" onclick="zoomOut()">Zoom Out</button>
+        <button class="control-btn" onclick="zoomIn()">Zoom In</button>
+        <button class="control-btn" onclick="resetZoom()">Reset Zoom</button>
+        <span class="zoom-label" id="zoomLabel">100%</span>
+        <button class="control-btn" onclick="expandAll()">Expand All</button>
+        <button class="control-btn" onclick="collapseAll()">Collapse All</button>
+    </div>
+    
+    <script>
+        let zoomLevel = 1.0;
+        const ZOOM_MIN = 0.5;
+        const ZOOM_MAX = 2.0;
+        const ZOOM_STEP = 0.1;
+        const mapContainer = document.querySelector('.mind-map-container');
+        const zoomLabel = document.getElementById('zoomLabel');
+
+        function applyZoom() {
+            const clamped = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, zoomLevel));
+            zoomLevel = clamped;
+            mapContainer.style.transform = `scale(${zoomLevel})`;
+            zoomLabel.textContent = `${Math.round(zoomLevel * 100)}%`;
+        }
+
+        function zoomIn() {
+            zoomLevel += ZOOM_STEP;
+            applyZoom();
+        }
+
+        function zoomOut() {
+            zoomLevel -= ZOOM_STEP;
+            applyZoom();
+        }
+
+        function resetZoom() {
+            zoomLevel = 1.0;
+            applyZoom();
+        }
+
+        // Toggle children visibility for branch nodes
+        document.querySelectorAll('.branch-node').forEach(node => {
+            node.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const row = this.closest('.branch-row');
+                const children = row.querySelector('.children-container');
+                if (children) {
+                    children.classList.toggle('hidden');
+                    this.classList.toggle('collapsed');
+                }
+            });
+        });
+        
+        // Toggle grandchildren visibility for child nodes
+        document.querySelectorAll('.child-node').forEach(node => {
+            node.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const row = this.closest('.child-row');
+                const grandchildren = row.querySelector('.grandchildren-container');
+                if (grandchildren) {
+                    grandchildren.classList.toggle('hidden');
+                    this.classList.toggle('collapsed');
+                }
+            });
+        });
+        
+        function expandAll() {
+            document.querySelectorAll('.children-container, .grandchildren-container').forEach(el => {
+                el.classList.remove('hidden');
+            });
+            document.querySelectorAll('.branch-node, .child-node').forEach(el => {
+                el.classList.remove('collapsed');
+            });
+        }
+        
+        function collapseAll() {
+            document.querySelectorAll('.children-container, .grandchildren-container').forEach(el => {
+                el.classList.add('hidden');
+            });
+            document.querySelectorAll('.branch-node, .child-node').forEach(el => {
+                el.classList.add('collapsed');
+            });
+        }
+
+        // Ctrl/Cmd + mouse wheel zoom support.
+        window.addEventListener('wheel', function(e) {
+            if (!(e.ctrlKey || e.metaKey)) return;
+            e.preventDefault();
+            if (e.deltaY < 0) {
+                zoomIn();
+            } else {
+                zoomOut();
+            }
+        }, { passive: false });
+    </script>
+</body>
+</html>

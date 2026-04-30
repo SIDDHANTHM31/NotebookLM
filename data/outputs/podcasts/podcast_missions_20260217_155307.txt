@@ -1,0 +1,14 @@
+HOST_A: Welcome to our podcast, today we're discussing ongoing missions and how we can allocate our resources effectively to meet the deadlines.
+HOST_B: Yes, let's start with the projects we have lined up, we have PRJ001 for Client A in Bangalore which requires mapping skills and a DGCA certification.
+HOST_A: That's right, and we have a pilot, Arjun, who is available in Bangalore with the required skills and certifications, making him a perfect fit for this project.
+HOST_B: Exactly, and the project is scheduled to start on 2/6/26 and end on 2/8/26, so we need to ensure Arjun is assigned to it as soon as possible.
+HOST_A: Moving on to PRJ002 for Client B in Mumbai, this one requires inspection skills and both DGCA and Night Ops certifications.
+HOST_B: We have Rohit, a pilot based in Mumbai, who has the required skills, but we need to check if he's available during the project's scheduled dates from 2/7/26 to 2/9/26.
+HOST_A: Let's also consider the drone availability, we have D003, a DJI Mavic 3T with thermal capabilities, available in Mumbai, which could be useful for future projects like PRJ003.
+HOST_B: Yes, and for PRJ003, we need a pilot with thermal skills and a DGCA certification, but our current pilots in Bangalore, Arjun and Sneha, don't quite fit this requirement.
+HOST_A: Sneha is on leave till 2/15/26, so she won't be available for PRJ003, which starts on 2/10/26, we need to look for alternative pilots or reschedule the project.
+HOST_B: We should also keep an eye on our drone maintenance schedules, D002 is currently in maintenance and is due for completion before its next maintenance date on 2/1/26.
+HOST_A: And D001, our DJI M300, is available in Bangalore, but its maintenance is due on 3/1/26, so we need to plan for that as well to avoid any downtime.
+HOST_B: Let's prioritize our projects based on their priority levels, we have PRJ001 as high, PRJ002 as urgent, and PRJ003 as standard, and allocate our resources accordingly.
+HOST_A: By doing so, we can ensure that we meet our deadlines and deliver the projects to our clients on time.
+HOST_B: It's all about effective resource allocation and planning, and with the right pilots and drones assigned to each project, I'm confident we can deliver all our missions successfully.

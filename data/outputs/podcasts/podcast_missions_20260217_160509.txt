@@ -1,0 +1,12 @@
+Arjun: We have three projects lined up, PRJ001, PRJ002, and PRJ003, with varying priorities and required skills, let's review them to see which ones we can take on.
+Maya: Yes, PRJ001 requires mapping skills and a DGCA certification, and it's scheduled to start on 2/6/26 in Bangalore, we should assign a pilot accordingly.
+Arjun: I think Arjun, pilot P001, would be a good fit for PRJ001, he has the required mapping skills and DGCA certification, and he's available from 2/5/26.
+Maya: That's a great choice, and for PRJ002, which requires inspection skills and DGCA and Night Ops certifications, we could consider Rohit, pilot P003, he's available and has the necessary skills.
+Arjun: Exactly, and PRJ002 starts on 2/7/26 in Mumbai, so we should also ensure we have a suitable drone available in Mumbai, perhaps D003, which has the required capabilities.
+Maya: D003 is available, but we should also check its maintenance due date, which is 4/1/26, so it should be good to go for PRJ002.
+Arjun: Now, let's look at PRJ003, which requires thermal skills and a DGCA certification, and it's scheduled to start on 2/10/26 in Bangalore.
+Maya: For PRJ003, we could consider assigning Sneha, pilot P004, but she's currently on leave until 2/15/26, so that might not work out.
+Arjun: In that case, we might need to look for an alternative pilot or adjust the project schedule, but we should also consider the drone availability for PRJ003.
+Maya: We have D001 and D004 available in Bangalore, both of which have the necessary capabilities for PRJ003, so that's a positive.
+Arjun: Great, so we have some options to consider, let's summarize and finalize the assignments for each project.
+Maya: And don't forget to update the current_assignment and available_from fields for each pilot and drone once we've made our final decisions.
